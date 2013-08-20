@@ -2,6 +2,13 @@
 
 gem install attempt
 
+## Description
+
+The attempt library is a thin wrapper around begin/rescue/retry.
+
+This is useful for tasks where you would rather ignore a certain number of failures
+due to brief network outages, database IO errors while snapshots are running, etc.
+
 ## Usage
 <pre>
 require 'attempt'
