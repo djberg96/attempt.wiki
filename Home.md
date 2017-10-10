@@ -16,7 +16,12 @@ require 'attempt'
 # Make 3 attempts, 30 seconds apart, to ftp something to a remote host.
 # Only raise an error if all three attempts fail.
 
-attempt(3, 30){
+# As of version 0.4.0 the attempt library uses kwargs
+attempt(tries: 3, interval: 30){
   Net::FTP.open(host, user, passwd){ ... }
 }
 </pre>
+
+Prior to version 0.4.0, the arguments were purely positional:
+
+`attempt(3, 30) { ... }`
