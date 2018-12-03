@@ -1,6 +1,6 @@
 ## Installation
 
-gem install attempt
+`gem install attempt`
 
 ## Description
 
@@ -20,6 +20,10 @@ require 'attempt'
 attempt(tries: 3, interval: 30){
   Net::FTP.open(host, user, passwd){ ... }
 }
+
+# You can also use a regular object and method:
+a = Attempt.new(tries: 5, increment: 10, timeout: true)
+a.attempt{ http.get("http://something.foo.com") }
 </pre>
 
 Prior to version 0.4.0, the arguments were purely positional:
