@@ -28,7 +28,9 @@ a.attempt{ http.get("http://something.foo.com") }
 
 Prior to version 0.4.0, the arguments were purely positional:
 
-`attempt(3, 30) { ... }`
+```ruby
+attempt(3, 30) { ... }
+```
 
 ## Possible options
 
