@@ -10,7 +10,7 @@ This is useful for tasks where you would rather ignore a certain number of failu
 due to brief network outages, database IO errors while snapshots are running, etc.
 
 ## Usage
-<pre>
+```ruby
 require 'attempt'
 
 # Make 3 attempts, 30 seconds apart, to ftp something to a remote host.
@@ -24,7 +24,7 @@ attempt(tries: 3, interval: 30){
 # You can also use a regular object and method:
 a = Attempt.new(tries: 5, increment: 10, timeout: true)
 a.attempt{ http.get("http://something.foo.com") }
-</pre>
+```
 
 Prior to version 0.4.0, the arguments were purely positional:
 
@@ -40,4 +40,4 @@ Prior to version 0.4.0, the arguments were purely positional:
 * warnings  - Boolean value that indicates whether or not errors are treated as warnings
               until the maximum number of attempts has been made. The default is true.
 * timeout   - Boolean value to indicate whether or not to automatically wrap your
-              proc in a `SafeTimeout` block. The default is false.
+              proc in a `SafeTimeout` block (or regular `Timeout` on Windows). The default is false.
