@@ -1,6 +1,8 @@
 ## Installation
 
-`gem install attempt`
+```console
+gem install attempt
+```
 
 ## Description
 
