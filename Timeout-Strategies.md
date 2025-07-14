@@ -47,9 +47,9 @@ Why fiber is better here:
   - Thread overhead would be massive
   - Process forking impossible at this scale
 
-
 2. Event-Driven/Async Applications
 
+```ruby
 # EventMachine or async applications
 EventMachine.run do
   attempt(timeout: 5, timeout_strategy: :fiber) do
@@ -57,6 +57,7 @@ EventMachine.run do
     EM::HttpRequest.new('http://example.com').get
   end
 end
+```
 
 # Fiber-based frameworks like Falcon web server
 class WebSocketHandler
