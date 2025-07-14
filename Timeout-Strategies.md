@@ -57,7 +57,6 @@ EventMachine.run do
     EM::HttpRequest.new('http://example.com').get
   end
 end
-```
 
 # Fiber-based frameworks like Falcon web server
 class WebSocketHandler
@@ -68,6 +67,9 @@ class WebSocketHandler
   end
 end
 
+3. Database connection pooling
+
+```ruby
 class DatabasePool
   def with_connection
     attempt(tries: 3, timeout: 10, timeout_strategy: :fiber) do
@@ -79,6 +81,7 @@ class DatabasePool
     end
   end
 end
+```
 
 # Why fiber works well:
 # - Database drivers often yield during I/O waits
