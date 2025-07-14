@@ -1,25 +1,26 @@
-Key Decision Factors:
-Choose Fiber When:
+# Key Decision Factors
 
-✅ High concurrency (100+ operations)
-✅ Short timeouts (< 5 seconds)
-✅ Event-driven/async architecture
-✅ Memory efficiency is critical
-✅ Operations naturally yield control
+## Choose Fiber When:
+
+* High concurrency (100+ operations)
+* Short timeouts (< 5 seconds)
+* Event-driven/async architecture
+* Memory efficiency is critical
+* Operations naturally yield control
 
 Choose Thread When:
 
-✅ CPU-intensive operations
-✅ Blocking I/O operations
-✅ Medium concurrency (10-100 operations)
-✅ Operations that don't yield
+* CPU-intensive operations
+* Blocking I/O operations
+* Medium concurrency (10-100 operations)
+* Operations that don't yield
 
 Choose Process When:
 
-✅ System calls or external processes
-✅ Operations that might hang indefinitely
-✅ Need complete isolation
-✅ Long-running operations
+* System calls or external processes
+* Operations that might hang indefinitely
+* Need complete isolation
+* Long-running operations
 
 The fiber strategy shines in modern, high-concurrency Ruby applications where lightweight timeouts and cooperative scheduling provide significant performance benefits!
 
