@@ -131,6 +131,9 @@ Perfect for fiber because:
  - High throughput requirements
  - Cooperative processing pipeline
 
+#### IoT Device Communication
+
+```ruby
 class IoTDeviceManager
   def poll_devices(device_list)
     device_list.each do |device|
@@ -141,15 +144,18 @@ class IoTDeviceManager
     end
   end
 end
+```
 
-# Advantages:
-# - Hundreds/thousands of devices
-# - Short timeout windows
-# - Memory-efficient scaling
+Advantages:
+ - Hundreds/thousands of devices
+ - Short timeout windows
+ - Memory-efficient scaling
 
-When NOT to Use Fiber Strategy:
-Use Thread Strategy Instead:
+# When NOT to Use Fiber Strategy:
 
+## Use Thread Strategy Instead:
+
+```ruby
 # CPU-intensive operations
 attempt(timeout: 30, timeout_strategy: :thread) do
   heavy_computation_that_blocks_everything
@@ -159,9 +165,11 @@ end
 attempt(timeout: 10, timeout_strategy: :thread) do
   File.read("huge_file.dat")  # Blocks completely
 end
+```
 
-Use Process Strategy Instead:
+## Use Process Strategy Instead:
 
+```ruby
 # System calls or external processes
 attempt(timeout: 60, timeout_strategy: :process) do
   system("rsync large_file.dat remote_server:")
@@ -171,9 +179,11 @@ end
 attempt(timeout: 30, timeout_strategy: :process) do
   Net::HTTP.get(URI("http://unreliable-service.com"))
 end
+```
 
 Performance Comparison:
 
+```ruby
 # Benchmark for 1000 concurrent operations
 def benchmark_strategies
   operations = 1000
@@ -195,3 +205,4 @@ def benchmark_strategies
   puts "Fiber:  #{time_fiber}s"   # ~0.5s
   puts "Thread: #{time_thread}s"  # ~2.1s
 end
+```
