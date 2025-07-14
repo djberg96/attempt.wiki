@@ -89,6 +89,9 @@ Why fiber works well:
  - No thread creation overhead per connection
  - Cooperative scheduling works with connection pooling
 
+#### Microservices with Circuit Breakers
+
+```ruby
 class ServiceClient
   def call_with_circuit_breaker(service_name)
     attempt(tries: 2, timeout: 3, timeout_strategy: :fiber) do
@@ -104,7 +107,11 @@ class ServiceClient
     raise
   end
 end
+```
 
+### Real-time Data Processing Pipelines
+
+```ruby
 class StreamProcessor
   def process_batch(events)
     events.map do |event|
@@ -117,11 +124,12 @@ class StreamProcessor
     end
   end
 end
+```
 
-# Perfect for fiber because:
-# - Sub-second timeouts
-# - High throughput requirements
-# - Cooperative processing pipeline
+Perfect for fiber because:
+ - Sub-second timeouts
+ - High throughput requirements
+ - Cooperative processing pipeline
 
 class IoTDeviceManager
   def poll_devices(device_list)
