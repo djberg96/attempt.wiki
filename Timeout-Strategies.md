@@ -26,7 +26,7 @@
 
 The fiber strategy shines in modern, high-concurrency Ruby applications where lightweight timeouts and cooperative scheduling provide significant performance benefits.
 
-1. High-Concurrency Web Applications
+#### High-Concurrency Web Applications
 
 ```ruby
 # Handling thousands of concurrent API requests
@@ -47,7 +47,7 @@ Why fiber is better here:
   - Thread overhead would be massive
   - Process forking impossible at this scale
 
-2. Event-Driven/Async Applications
+#### Event-Driven/Async Applications
 
 ```ruby
 # EventMachine or async applications
@@ -66,8 +66,9 @@ class WebSocketHandler
     end
   end
 end
+```
 
-3. Database connection pooling
+#### Database connection pooling
 
 ```ruby
 class DatabasePool
@@ -83,10 +84,10 @@ class DatabasePool
 end
 ```
 
-# Why fiber works well:
-# - Database drivers often yield during I/O waits
-# - No thread creation overhead per connection
-# - Cooperative scheduling works with connection pooling
+Why fiber works well:
+ - Database drivers often yield during I/O waits
+ - No thread creation overhead per connection
+ - Cooperative scheduling works with connection pooling
 
 class ServiceClient
   def call_with_circuit_breaker(service_name)
