@@ -22,7 +22,9 @@
 * Need complete isolation
 * Long-running operations
 
-The fiber strategy shines in modern, high-concurrency Ruby applications where lightweight timeouts and cooperative scheduling provide significant performance benefits!
+## Fiber Strategy
+
+The fiber strategy shines in modern, high-concurrency Ruby applications where lightweight timeouts and cooperative scheduling provide significant performance benefits.
 
 1. High-Concurrency Web Applications
 
