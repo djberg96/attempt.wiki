@@ -1,6 +1,6 @@
 # Key Decision Factors
 
-## Choose Fiber When:
+### Choose Fiber When:
 
 * High concurrency (100+ operations)
 * Short timeouts (< 5 seconds)
@@ -8,14 +8,14 @@
 * Memory efficiency is critical
 * Operations naturally yield control
 
-Choose Thread When:
+### Choose Thread When:
 
 * CPU-intensive operations
 * Blocking I/O operations
 * Medium concurrency (10-100 operations)
 * Operations that don't yield
 
-Choose Process When:
+### Choose Process When:
 
 * System calls or external processes
 * Operations that might hang indefinitely
