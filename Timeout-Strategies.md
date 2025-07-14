@@ -28,6 +28,7 @@ The fiber strategy shines in modern, high-concurrency Ruby applications where li
 
 1. High-Concurrency Web Applications
 
+```ruby
 # Handling thousands of concurrent API requests
 class APIGateway
   def fetch_user_data(user_ids)
@@ -39,11 +40,13 @@ class APIGateway
     end
   end
 end
+```
 
-# Why fiber is better here:
-# - Thousands of concurrent requests
-# - Thread overhead would be massive
-# - Process forking impossible at this scale
+Why fiber is better here:
+  - Thousands of concurrent requests
+  - Thread overhead would be massive
+  - Process forking impossible at this scale
+
 
 2. Event-Driven/Async Applications
 
