@@ -44,4 +44,9 @@ attempt(3, 30) { ... }
 * warnings  - Boolean value that indicates whether or not errors are treated as warnings
               until the maximum number of attempts has been made. The default is true.
 * timeout   - Boolean value to indicate whether or not to automatically wrap your
-              proc in a `SafeTimeout` block (or regular `Timeout` on Windows). The default is false.
+              proc in a timeout block. The default is false.
+
+And, as of version 0.7.0+
+
+* timeout_strategy - If the timeout option is true, then you may specify the timeout strategy to use. Your options are :auto, :custom,
+                     :thread, :process, :fiber, :ruby_timeout. The default is :fiber.
