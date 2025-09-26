@@ -1,3 +1,12 @@
+The timeout_strategy option allows you to select the type of timeout for your block. Your options are:
+
+* auto - Uses a simple heuristic to find what it thinks is the best option for your code.
+* custom - A thread based timeout that's safer than Ruby's stdlib timeout class.
+* thread - An alternate thread based timeout.
+* process - A process based timeout.
+* fiber - A fiber based timeout.
+* ruby_timeout - Ruby's timeout from the stdlib.
+
 # Key Decision Factors
 
 ### Choose Fiber When:
