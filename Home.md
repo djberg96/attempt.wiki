@@ -49,4 +49,4 @@ attempt(3, 30) { ... }
 And, as of version 0.7.0+
 
 * timeout_strategy - If the timeout option is true, then you may specify the timeout strategy to use. Your options are :auto, :custom,
-                     :thread, :process, :fiber, :ruby_timeout. The default is :fiber.
+                     :thread, :process, :fiber, :ruby_timeout. The default is :auto.
